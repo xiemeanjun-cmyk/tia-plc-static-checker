@@ -8,8 +8,8 @@
 
 ## 主要特性
 
-- **免 Openness 直读**：`src/plf_reader.py` 仅使用 Python 标准库直接解析 `System/PEData.plf`（ObjectFrame 二进制流、内嵌 zlib 与 UTF-8 XML 子流），同时支持 `.zap14`~`.zap21` 归档、`.ap14`~`.ap21` 工程（含工程根目录识别）、SimaticML `.xml` 与 `.scl` 纯文本。
-- **28 项通用检查规则**：覆盖跨块资源冲突（`PRJ001`~`PRJ005`）、LAD/FBD 能流与接线（`LAD001`~`LAD006`）、SCL 语法与数据流（`SCL001`~`SCL008`）、S7-GRAPH 顺控拓扑与并行死锁（`GR001`~`GR009`）。
+- **免 Openness 直读**：`src/plf_reader.py` 仅使用 Python 标准库直接解析 `System/PEData.plf`（ObjectFrame 二进制流、内嵌 zlib 与 UTF-8 XML 子流），同时支持 `.zap14`～`.zap21` 归档、`.ap14`～`.ap21` 工程（含工程根目录识别）、SimaticML `.xml` 与 `.scl` 纯文本。
+- **28 项通用检查规则**：覆盖跨块资源冲突（`PRJ001`～`PRJ005`）、LAD/FBD 能流与接线（`LAD001`～`LAD006`）、SCL 语法与数据流（`SCL001`～`SCL008`）、S7-GRAPH 顺控拓扑与并行死锁（`GR001`～`GR009`）。
 - **仿博途停靠式桌面工作台**：`src/app.py`（PyQt6）提供左侧 `项目树`（按问题级别与 `OB`/`FB`/`FC`/`DB` 程序块分组，带状态角标）、中部高密度表格（支持表头排序、级别按钮与关键字筛选、右键菜单与 `Ctrl+C` 复制）、底部 `巡视窗口`（完整位置、排查说明与检查概况）及可点击分段状态栏；支持文件/目录拖拽导入。
 - **零依赖报告导出**：`src/xlsx_export.py` 直接生成原生 OpenXML `.xlsx`（含 `问题明细`、`检查范围`、`汇总统计` 三张工作表，浅灰表头、细网格线、冻结首行与自动筛选）和 UTF-8 BOM `.csv`。
 - **CLI 批处理与退出码**：核心引擎与命令行入口 `src/audit.py` 不依赖任何第三方库，可接入脚本或 CI 流程。

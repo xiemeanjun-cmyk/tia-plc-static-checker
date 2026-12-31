@@ -75,7 +75,7 @@
 
 ### 方式一：直接下载独立 EXE（Windows 10/11 64 位）
 
-前往本仓库 [Releases](https://github.com/xiemeanjun-cmyk/tia-plc-static-checker/releases) 下载 `v0.5` 附件 `博途程序检查.exe`，无需安装 Python、博途或 Openness，双击即可运行。
+前往本仓库 [Releases](https://github.com/xiemeanjun-cmyk/tia-plc-static-checker/releases) 下载 `v0.5` 附件 `tia-plc-static-checker-v0.5-win64.exe`（原 `博途程序检查.exe`），无需安装 Python、博途或 Openness，双击即可运行。
 
 可将 `.zap*` 归档、`.ap*` 工程、`.xml` / `.scl` 文件或目录直接拖入窗口，或通过工具栏「打开文件 / 打开目录」选择后按 `F5` 开始检查。
 

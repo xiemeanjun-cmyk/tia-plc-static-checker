@@ -1,0 +1,3 @@
+# Core CLI / static audit engine (src/audit.py) uses only Python 3.10+ standard library.
+# Desktop GUI (src/app.py) requires PyQt6:
+PyQt6>=6.6

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Input">
+            <Member Name="AutoMode" Datatype="Bool" />
+            <Member Name="SensorA" Datatype="Bool" />
+            <Member Name="Pos" Datatype="Int" />
+          </Section>
+          <Section Name="Static">
+            <Member Name="EdgeMem" Datatype="Bool" />
+            <Member Name="T_Delay" Datatype="TON_TIME" />
+            <Member Name="LocalWarn" Datatype="Bool" />
+            <Member Name="LatchOut" Datatype="Bool" />
+          </Section>
+        </Sections>
+      </Interface>
+      <Name>FB_LAD综合错误演示</Name>
+      <Number>901</Number>
+      <ProgrammingLanguage>LAD</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit ID="1" CompositionName="CompileUnits">
+        <AttributeList>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="LocalVariable" UId="21"><Symbol><Component Name="AutoMode" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="22"><Symbol><Component Name="SensorA" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="23"><Symbol><Component Name="LocalWarn" /></Symbol></Access>
+                <Access Scope="GlobalVariable" UId="24">
+                  <Symbol>
+                    <Component Name="IO_DB" />
+                    <Component Name="Valve" AccessModifier="Array">
+                      <Access Scope="LiteralConstant"><Constant><ConstantType>DInt</ConstantType><ConstantValue>3</ConstantValue></Constant></Access>
+                    </Component>
+                  </Symbol>
+                </Access>
+                <Part Name="Contact" UId="31" />
+                <Part Name="Contact" UId="32" />
+                <Part Name="Contact" UId="33"><Negated Name="operand" /></Part>
+                <Part Name="Coil" UId="34" />
+                <Part Name="Coil" UId="35" />
+                <Part Name="Coil" UId="36" />
+              </Parts>
+              <Wires>
+                <Wire UId="41"><Powerrail /><NameCon UId="31" Name="in" /><NameCon UId="35" Name="in" /></Wire>
+                <Wire UId="42"><NameCon UId="31" Name="out" /><NameCon UId="32" Name="in" /><NameCon UId="36" Name="in" /></Wire>
+                <Wire UId="43"><NameCon UId="32" Name="out" /><NameCon UId="33" Name="in" /></Wire>
+                <Wire UId="44"><NameCon UId="33" Name="out" /><NameCon UId="34" Name="in" /></Wire>
+                <Wire UId="45"><IdentCon UId="21" /><NameCon UId="31" Name="operand" /></Wire>
+                <Wire UId="46"><IdentCon UId="22" /><NameCon UId="32" Name="operand" /><NameCon UId="33" Name="operand" /></Wire>
+                <Wire UId="47"><IdentCon UId="23" /><NameCon UId="34" Name="operand" /><NameCon UId="35" Name="operand" /></Wire>
+                <Wire UId="48"><IdentCon UId="24" /><NameCon UId="36" Name="operand" /></Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+        </AttributeList>
+      </SW.Blocks.CompileUnit>
+      <SW.Blocks.CompileUnit ID="2" CompositionName="CompileUnits">
+        <AttributeList>
+          <ProgrammingLanguage>LAD</ProgrammingLanguage>
+          <NetworkSource>
+            <FlgNet xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/FlgNet/v4">
+              <Parts>
+                <Access Scope="GlobalVariable" UId="21"><Symbol><Component Name="AlwaysTRUE" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="22"><Symbol><Component Name="SensorA" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="23"><Symbol><Component Name="EdgeMem" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="24"><Symbol><Component Name="Pos" /></Symbol></Access>
+                <Access Scope="LocalVariable" UId="25"><Symbol><Component Name="LatchOut" /></Symbol></Access>
+                <Part Name="Contact" UId="31" />
+                <Part Name="Contact" UId="32" />
+                <Part Name="O" UId="33" />
+                <Part Name="PContact" UId="34" />
+                <Part Name="PContact" UId="35" />
+                <Part Name="Eq" UId="36" />
+                <Part Name="SCoil" UId="37" />
+                <Part Name="RCoil" UId="38" />
+                <Part Name="TON" UId="39">
+                  <Instance Scope="LocalVariable" UId="40"><Symbol><Component Name="T_Delay" /></Symbol></Instance>
+                </Part>
+                <Part Name="TON" UId="41">
+                  <Instance Scope="LocalVariable" UId="42"><Symbol><Component Name="T_Delay" /></Symbol></Instance>
+                </Part>
+              </Parts>
+              <Wires>
+                <Wire UId="51"><Powerrail /><NameCon UId="31" Name="in" /><NameCon UId="32" Name="in" /><NameCon UId="39" Name="IN" /><NameCon UId="41" Name="IN" /></Wire>
+                <Wire UId="52"><NameCon UId="31" Name="out" /><NameCon UId="33" Name="in1" /></Wire>
+                <Wire UId="53"><NameCon UId="32" Name="out" /><NameCon UId="33" Name="in2" /></Wire>
+                <Wire UId="54"><NameCon UId="33" Name="out" /><NameCon UId="34" Name="pre" /></Wire>
+                <Wire UId="55"><NameCon UId="34" Name="out" /><NameCon UId="35" Name="pre" /></Wire>
+                <Wire UId="56"><NameCon UId="35" Name="out" /><NameCon UId="36" Name="pre" /><NameCon UId="37" Name="in" /><NameCon UId="38" Name="in" /></Wire>
+                <Wire UId="57"><IdentCon UId="21" /><NameCon UId="31" Name="operand" /></Wire>
+                <Wire UId="58"><IdentCon UId="22" /><NameCon UId="32" Name="operand" /><NameCon UId="34" Name="operand" /><NameCon UId="35" Name="operand" /></Wire>
+                <Wire UId="59"><IdentCon UId="23" /><NameCon UId="34" Name="bit" /><NameCon UId="35" Name="bit" /></Wire>
+                <Wire UId="60"><IdentCon UId="24" /><NameCon UId="36" Name="in1" /><NameCon UId="36" Name="in2" /></Wire>
+                <Wire UId="61"><IdentCon UId="25" /><NameCon UId="37" Name="operand" /><NameCon UId="38" Name="operand" /></Wire>
+              </Wires>
+            </FlgNet>
+          </NetworkSource>
+        </AttributeList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>

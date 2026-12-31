@@ -1,0 +1,51 @@
+FUNCTION_BLOCK "FB_SCL缺陷演示"
+VAR_INPUT
+    Mode : Int;
+    TargetPos : Real;
+    ActualPos : Real;
+END_VAR
+VAR
+    T_Wait : TON_TIME;
+    StepArr : Array[0..10] of Int;
+END_VAR
+VAR_TEMP
+    DirtySum : Int;
+    Idx : Int;
+END_VAR
+BEGIN
+    // 1. VAR_TEMP 未初始化先读取 (SCL004)
+    IF #DirtySum > 0 THEN
+        #DirtySum := 0;
+    END_IF;
+
+    // 2. 恒假分支与自身无意义比较 (SCL001) + 浮点直接判等 (SCL006)
+    IF FALSE THEN
+        #StepArr[0] := 1;
+    ELSIF #Mode = #Mode THEN
+        #StepArr[0] := 2;
+    ELSIF #ActualPos = #TargetPos THEN
+        #StepArr[0] := 3;
+    END_IF;
+
+    // 3. 在 IF 条件分支内调用定时器 + 重复调用同一实例 (SCL005 + PRJ003)
+    IF #Mode > 0 THEN
+        #T_Wait(IN := TRUE, PT := T#2S);
+        #T_Wait(IN := FALSE, PT := T#1S);
+    END_IF;
+
+    // 4. CASE 区间重叠与多值重复 (SCL003) + 类型常量除零 (SCL002)
+    CASE #Mode OF
+        1, 2:
+            #StepArr[1] := 10;
+        10..20:
+            #StepArr[2] := #Mode / INT#0;
+        15:
+            #StepArr[3] := 99;
+    END_CASE;
+
+    // 5. FOR 循环内篡改循环变量 (SCL007) + 数组常量下标越界 (SCL008)
+    FOR #Idx := 0 TO 5 DO
+        #Idx := #Idx + 1;
+        #StepArr[12] := 88;
+    END_FOR;
+END_FUNCTION_BLOCK

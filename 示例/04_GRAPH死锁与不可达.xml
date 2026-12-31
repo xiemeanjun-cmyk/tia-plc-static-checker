@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V18" />
+  <SW.Blocks.FB ID="0">
+    <AttributeList>
+      <Name>FB_GRAPH死锁与不可达演示</Name>
+      <Number>903</Number>
+      <ProgrammingLanguage>GRAPH</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <SW.Blocks.CompileUnit ID="1" CompositionName="CompileUnits">
+        <AttributeList>
+          <ProgrammingLanguage>GRAPH</ProgrammingLanguage>
+          <NetworkSource>
+            <Graph xmlns="http://www.siemens.com/automation/Openness/SW/NetworkSource/Graph/v5">
+              <Sequence>
+                <Steps>
+                  <Step Number="1" Name="0_待命" Init="true" />
+                  <Step Number="2" Name="10_并行左支" />
+                  <Step Number="3" Name="20_并行右支" />
+                  <Step Number="4" Name="30_孤立步" />
+                </Steps>
+                <Transitions>
+                  <Transition Number="1" Name="直通启动" ProgrammingLanguage="LAD">
+                    <FlgNet>
+                      <Parts><Part Name="TrCoil" UId="21" /></Parts>
+                      <Wires><Wire UId="22"><Powerrail /><NameCon UId="21" Name="in" /></Wire></Wires>
+                    </FlgNet>
+                  </Transition>
+                  <Transition Number="2" Name="右支逃逸" ProgrammingLanguage="LAD">
+                    <FlgNet>
+                      <Parts>
+                        <Access Scope="GlobalVariable" UId="21"><Symbol><Component Name="AlwaysTRUE" /></Symbol></Access>
+                        <Part Name="Contact" UId="22" />
+                        <Part Name="TrCoil" UId="23" />
+                      </Parts>
+                      <Wires>
+                        <Wire UId="24"><Powerrail /><NameCon UId="22" Name="in" /></Wire>
+                        <Wire UId="25"><NameCon UId="22" Name="out" /><NameCon UId="23" Name="in" /></Wire>
+                        <Wire UId="26"><IdentCon UId="21" /><NameCon UId="22" Name="operand" /></Wire>
+                      </Wires>
+                    </FlgNet>
+                  </Transition>
+                  <Transition Number="3" Name="汇合完成" ProgrammingLanguage="LAD">
+                    <FlgNet>
+                      <Parts><Part Name="TrCoil" UId="21" /></Parts>
+                      <Wires><Wire UId="22"><Powerrail /><NameCon UId="21" Name="in" /></Wire></Wires>
+                    </FlgNet>
+                  </Transition>
+                </Transitions>
+                <Branches>
+                  <Branch Number="1" Type="SimultaneousBegin" />
+                  <Branch Number="2" Type="SimultaneousEnd" />
+                </Branches>
+                <Connections>
+                  <Connection>
+                    <NodeFrom><StepRef Number="1" /></NodeFrom>
+                    <NodeTo><TransitionRef Number="1" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><TransitionRef Number="1" /></NodeFrom>
+                    <NodeTo><BranchRef Number="1" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><BranchRef Number="1" /></NodeFrom>
+                    <NodeTo><StepRef Number="2" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><BranchRef Number="1" /></NodeFrom>
+                    <NodeTo><StepRef Number="3" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><StepRef Number="2" /></NodeFrom>
+                    <NodeTo><BranchRef Number="2" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><StepRef Number="3" /></NodeFrom>
+                    <NodeTo><TransitionRef Number="2" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><TransitionRef Number="2" /></NodeFrom>
+                    <NodeTo><StepRef Number="1" /></NodeTo>
+                    <LinkType>Jump</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><BranchRef Number="2" /></NodeFrom>
+                    <NodeTo><TransitionRef Number="3" /></NodeTo>
+                    <LinkType>Direct</LinkType>
+                  </Connection>
+                  <Connection>
+                    <NodeFrom><TransitionRef Number="3" /></NodeFrom>
+                    <NodeTo><StepRef Number="1" /></NodeTo>
+                    <LinkType>Jump</LinkType>
+                  </Connection>
+                </Connections>
+              </Sequence>
+            </Graph>
+          </NetworkSource>
+        </AttributeList>
+      </SW.Blocks.CompileUnit>
+    </ObjectList>
+  </SW.Blocks.FB>
+</Document>

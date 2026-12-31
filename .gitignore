@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Build & packaging outputs
+build/
+dist/
+*.egg-info/
+_pyi_*/
+_tia_audit_tmp/
+
+# Compiled optional Openness helpers (release/build separately from native/ArchiveExport.cs)
+native/v18/*.exe
+native/v19/*.exe
+native/v20/*.exe
+
+# Local reports & temporary files
+*.xlsx
+*.csv
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
